@@ -15,3 +15,10 @@
   cursor: pointer;
 }
 .mei-presets button:hover { border-color: var(--k); color: var(--k); }
+
+@media (max-width: 640px) {
+  .intro { padding: 10px 0 8px; }
+  .intro h1 { font-size: 1.32rem; line-height: 1.2; }
+  .form { padding: 10px 14px 16px; gap: 12px; }
+  .field > span { font-size: 13px; margin-bottom: 4px; }
+}
