@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-kit="mei">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MEI Claro — Calculadora de DAS MEI e Limite de Faturamento</title>
+<meta name="description" content="Calcule o valor do DAS MEI por atividade, o limite anual de R$ 81.000 e o teto proporcional no ano de abertura. Gratuito e 100% no navegador.">
+<link rel="canonical" href="https://ferramentasonline.site/mei/">
+<link rel="icon" type="image/svg+xml" href="/mei/favicon.svg">
+<link rel="preload" href="/mei/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/mei/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/mei/cetrel/tokens.css">
+<link rel="stylesheet" href="/mei/kit.css">
+<link rel="stylesheet" href="/mei/app.css">
+<script type="module" src="/mei/cetrel/cetrel.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "MEI Claro",
+  "url": "https://ferramentasonline.site/mei/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "description": "Calculadora online de DAS MEI por atividade, limite anual de faturamento e teto proporcional no primeiro ano."
+}
+</script>
+</head>
+<body>
+<header class="top no-print">
+  <div class="wrap">
+    <a class="brand" href="/mei/"><span class="dot" aria-hidden="true"></span>MEI Claro</a>
+    <nav aria-label="Navegação">
+      <a href="https://ferramentasonline.site/">Todas as ferramentas</a>
+      <a href="#guias">Guias</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Calculadora de DAS MEI e Limite de Faturamento</h1>
+    <p>Veja o valor mensal do DAS por atividade, a margem até R$ 81.000/ano e o teto proporcional de abertura.</p>
+  </section>
+
+  <section class="bench" aria-label="Calculadora MEI">
+    <div class="bench-mode">
+      <ct-segmented id="modo" raised value="das" label="Modo de cálculo">
+        <option value="das">DAS e teto anual</option>
+        <option value="prop">Teto proporcional</option>
+      </ct-segmented>
+    </div>
+
+    <div class="bench-grid">
+      <div class="form">
+        <div id="box-das">
+          <div class="row2">
+            <label class="field">
+              <span>Faturamento mensal (R$)</span>
+              <input id="m-fat" type="text" inputmode="decimal" placeholder="Ex.: 5.500" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Atividade do MEI</span>
+              <select id="m-ativ">
+                <option value="servicos">Serviços (ISS R$ 5)</option>
+                <option value="comercio">Comércio / Indústria (ICMS R$ 1)</option>
+                <option value="misto">Comércio e Serviços (R$ 6)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="box-prop" hidden>
+          <div class="row2">
+            <label class="field">
+              <span>Mês de abertura do CNPJ</span>
+              <select id="m-mes">
+                <option value="1">Janeiro (12 meses)</option>
+                <option value="2">Fevereiro (11 meses)</option>
+                <option value="3">Março (10 meses)</option>
+                <option value="4">Abril (9 meses)</option>
+                <option value="5" selected>Maio (8 meses)</option>
+                <option value="6">Junho (7 meses)</option>
+                <option value="7">Julho (6 meses)</option>
+                <option value="8">Agosto (5 meses)</option>
+                <option value="9">Setembro (4 meses)</option>
+                <option value="10">Outubro (3 meses)</option>
+                <option value="11">Novembro (2 meses)</option>
+                <option value="12">Dezembro (1 mês)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Faturamento acumulado no ano (R$)</span>
+              <input id="m-acum" type="text" inputmode="decimal" placeholder="Ex.: 38.000" autocomplete="off">
+            </label>
+          </div>
+        </div>
+
+        <div class="row2">
+          <label class="field">
+            <span>Salário mínimo vigente (R$)</span>
+            <input id="m-sm" type="text" inputmode="decimal" value="1621" autocomplete="off">
+          </label>
+          <div class="field">
+            <span>Regra aplicada</span>
+            <p class="hint">INSS de 5% sobre o salário mínimo + ICMS/ISS fixo. Teto geral de R$ 81.000/ano (R$ 6.750/mês).</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <ct-button id="btn-ex" variant="soft">Carregar exemplo</ct-button>
+          <ct-button id="btn-limpar" variant="ghost">Limpar</ct-button>
+        </div>
+      </div>
+
+      <div class="out" aria-live="polite">
+        <div id="res-empty" class="out-empty">
+          <p>Preencha seu faturamento ou clique em <strong>Carregar exemplo</strong> para ver o DAS e o uso do teto MEI.</p>
+        </div>
+        <div id="res-body" hidden>
+          <div class="k-lbl" id="res-label"></div>
+          <div class="k-val" id="res-value"></div>
+          <p class="k-note" id="res-note"></p>
+          <dl class="k-rows" id="res-rows"></dl>
+          <div class="out-actions">
+            <ct-button id="btn-copy" variant="soft">Copiar resumo</ct-button>
+          </div>
+        </div>
+        <div class="fig" id="fig"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="guias">
+    <h2>Guias práticos do MEI</h2>
+    <div class="cards">
+      <a class="card" href="/mei/qual-o-valor-do-das-mei-por-atividade/">
+        <h3>Qual o valor do DAS MEI por atividade</h3>
+        <p>Veja a fórmula do INSS (5%), ICMS e ISS para comércio, serviços e atividades mistas.</p>
+      </a>
+      <a class="card" href="/mei/como-calcular-limite-proporcional-do-mei-no-primeiro-ano/">
+        <h3>Limite proporcional do MEI no primeiro ano</h3>
+        <p>Entenda a regra dos R$ 6.750 por mês ativo de abertura até dezembro.</p>
+      </a>
+      <a class="card" href="/mei/o-que-acontece-se-estourar-o-limite-de-faturamento-do-mei/">
+        <h3>O que acontece se estourar o limite do MEI</h3>
+        <p>Diferença prática entre exceder até 20% e ultrapassar 20% do teto anual.</p>
+      </a>
+      <a class="card" href="/mei/quanto-um-mei-pode-faturar-por-mes-sem-desenquadrar/">
+        <h3>Quanto um MEI pode faturar por mês</h3>
+        <p>Por que o limite é anual, como lidar com meses de pico e evitar desenquadramento.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Outras ferramentas úteis</h2>
+    <div class="cards">
+      <a class="card" href="https://ferramentasonline.site/recibo/"><h3>Recibo Claro</h3><p>Emita recibos simples em PDF direto no navegador.</p></a>
+      <a class="card" href="https://ferramentasonline.site/margem/"><h3>Margem Clara</h3><p>Calcule preço de venda, markup e margem de lucro.</p></a>
+      <a class="card" href="https://ferramentasonline.site/salario/"><h3>Salário Claro</h3><p>Compare renda líquida CLT e 13º salário.</p></a>
+    </div>
+  </section>
+</main>
+
+<footer class="bottom no-print">
+  <div class="wrap">
+    <div class="fine">
+      <span>MEI Claro — Estimativa informativa com base na LC 123/2006 (MEI geral; não substitui orientação contábil nem cobre regras específicas de MEI Caminhoneiro). Cálculo 100% local, sem envio ou gravação de dados.</span>
+    </div>
+  </div>
+</footer>
+<script src="/mei/kit.js"></script>
+<script src="/mei/visual.js"></script>
+<script src="/mei/app.js"></script>
+</body>
+</html>

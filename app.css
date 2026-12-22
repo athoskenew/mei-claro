@@ -1,0 +1,17 @@
+.mei-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.mei-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  background: var(--s2, #f1f5f9); color: var(--fg, #0f172a);
+}
+.mei-badge.ok { background: #ecfdf5; color: #065f46; }
+.mei-badge.warn { background: #fffbeb; color: #92400e; }
+.mei-badge.alert { background: #fef2f2; color: #991b1b; }
+.mei-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.mei-presets button {
+  min-height: 44px; padding: 8px 14px; border-radius: 10px;
+  border: 1px solid var(--bd, #cbd5e1); background: var(--bg, #fff);
+  color: var(--fg, #0f172a); font: inherit; font-size: 14px; font-weight: 600;
+  cursor: pointer;
+}
+.mei-presets button:hover { border-color: var(--k); color: var(--k); }
