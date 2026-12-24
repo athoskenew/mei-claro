@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>MEI Claro — Calculadora de DAS MEI e Limite de Faturamento</title>
-  <meta name="description" content="Calcule o valor do DAS MEI por atividade, o limite anual de R$ 81.000 e o teto proporcional no ano de abertura. Gratuito e 100% no navegador.">
+  <title>Calculadora MEI: DAS e limite de faturamento</title>
+  <meta name="description" content="Estime o DAS por atividade e confira o limite anual ou proporcional do MEI. Simule grátis no navegador, sem enviar seus dados.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://ferramentasonline.site/mei/"
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Kit Claro">
-  <meta property="og:title" content="MEI Claro — Calculadora de DAS MEI e Limite de Faturamento">
-  <meta property="og:description" content="Calcule o valor do DAS MEI por atividade, o limite anual de R$ 81.000 e o teto proporcional no ano de abertura. Gratuito e 100% no navegador.">
+  <meta property="og:title" content="Calculadora MEI: DAS e limite de faturamento">
+  <meta property="og:description" content="Estime o DAS por atividade e confira o limite anual ou proporcional do MEI. Simule grátis no navegador, sem enviar seus dados.">
   <meta property="og:url" content="https://ferramentasonline.site/mei/">  <meta name="twitter:title" content="MEI Claro — Calculadora de DAS MEI e Limite de Faturamento">
   <meta name="twitter:description" content="Calcule o valor do DAS MEI por atividade, o limite anual de R$ 81.000 e o teto proporcional no ano de abertura. Gratuito e 100% no navegador.">>
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
@@ -21,7 +21,7 @@
   <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/cetrel/tokens.css?v=2.0.0">
   <link rel="stylesheet" href="/kit.css?v=2.0.0">
-  <link rel="stylesheet" href="/mei/app.css?v=2.0.0">
+  <link rel="stylesheet" href="/mei/app.css?v=2.0.1">
   <script src="/cetrel/cetrel.js?v=2.0.0" defer></script>
   <script src="/kit.js?v=2.0.0" defer></script>
   <script src="/mei/visual.js?v=2.0.0" defer></script>
@@ -46,6 +46,38 @@
   <meta property="og:image:alt" content="MEI Claro — ferramenta online gratuita em ferramentasonline.site/mei/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://ferramentasonline.site/mei/og-cover.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Qual é o limite de faturamento do MEI geral?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Para o MEI geral, o limite é R$ 81.000 de receita bruta por ano; no ano de abertura, o teto é proporcional a R$ 6.750 por mês ativo até dezembro. No modo anual, esta calculadora projeta o valor mensal informado vezes 12 — se o faturamento variar, confira a soma real do ano. O MEI Caminhoneiro tem regra própria; confirme o enquadramento no Portal do Empreendedor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como a calculadora estima o DAS mensal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O cálculo considera 5% do salário mínimo informado, mais ICMS de R$ 1 para comércio/indústria e/ou ISS de R$ 5 para serviços. É uma estimativa do DAS conforme a atividade selecionada; encargos por atraso e outras situações devem ser conferidos no PGMEI/Portal do Empreendedor. O valor de referência pode mudar com o salário mínimo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posso compartilhar o cálculo sem expor meu faturamento?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O botão atual “Copiar resumo” inclui faturamento, DAS e valores do teto. Para compartilhar sem esses dados, envie apenas o link público da ferramenta; não coloque valores em parâmetros, QR codes ou mensagens automáticas. O cálculo é feito no navegador, conforme informado na própria página."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -161,6 +193,14 @@
       <a class="card" href="https://ferramentasonline.site/recibo/"><h3>Recibo Claro</h3><p>Emita recibos simples em PDF direto no navegador.</p></a>
       <a class="card" href="https://ferramentasonline.site/margem/"><h3>Margem Clara</h3><p>Calcule preço de venda, markup e margem de lucro.</p></a>
       <a class="card" href="https://ferramentasonline.site/reserva/"><h3>Reserva Clara</h3><p>Calcule quanto guardar na reserva de emergência.</p></a>
+    </div>
+  </section>
+  <section class="sec kc-faq-sec no-print" id="faq" aria-labelledby="faq-t">
+    <h2 id="faq-t">Perguntas frequentes</h2>
+    <div class="kc-faq">
+      <details><summary>Qual é o limite de faturamento do MEI geral?</summary><p>Para o MEI geral, o limite é R$ 81.000 de receita bruta por ano; no ano de abertura, o teto é proporcional a R$ 6.750 por mês ativo até dezembro. No modo anual, esta calculadora projeta o valor mensal informado vezes 12 — se o faturamento variar, confira a soma real do ano. O MEI Caminhoneiro tem regra própria; confirme o enquadramento no Portal do Empreendedor.</p></details>
+      <details><summary>Como a calculadora estima o DAS mensal?</summary><p>O cálculo considera 5% do salário mínimo informado, mais ICMS de R$ 1 para comércio/indústria e/ou ISS de R$ 5 para serviços. É uma estimativa do DAS conforme a atividade selecionada; encargos por atraso e outras situações devem ser conferidos no PGMEI/Portal do Empreendedor. O valor de referência pode mudar com o salário mínimo.</p></details>
+      <details><summary>Posso compartilhar o cálculo sem expor meu faturamento?</summary><p>O botão atual “Copiar resumo” inclui faturamento, DAS e valores do teto. Para compartilhar sem esses dados, envie apenas o link público da ferramenta; não coloque valores em parâmetros, QR codes ou mensagens automáticas. O cálculo é feito no navegador, conforme informado na própria página.</p></details>
     </div>
   </section>
 </main>
